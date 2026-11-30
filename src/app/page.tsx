@@ -193,8 +193,8 @@ const logoProposal3 = (
   </svg>
 );
 
-// Active logo (using proposal1 as default - will be swapped after approval)
-const ActiveBELogo = logoProposal1;
+// Active logo (using proposal2 - approved by Designer Lead)
+const ActiveBELogo = logoProposal2;
 
 // IntersectionObserver hook for scroll animations
 function useScrollAnimation(threshold = 0.1) {
@@ -362,31 +362,49 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {caseStudies.map((caseStudy, index) => (
-                <article
-                  key={caseStudy.id}
-                  className="card-interactive group animate-slide-up"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  <div className="aspect-video bg-neutral-100 dark:bg-neutral-800 rounded-t-card overflow-hidden relative">
-                    <div className="absolute inset-0 flex items-center justify-center text-semantic-text-tertiary">
-                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                        <circle cx="8.5" cy="8.5" r="1.5" />
-                        <polyline points="21 15 16 10 5 21" />
-                      </svg>
-                    </div>
-                    {/* Company logo placeholder - waiting for assets from Nexo/Artes */}
-                    <div className="absolute top-3 left-3 flex items-center gap-2">
-                      <div className="w-10 h-10 rounded-lg bg-brand-100 dark:bg-brand-800/30 flex items-center justify-center text-brand-700 dark:text-brand-200 text-xs font-semibold">
-                        {caseStudy.company.split(' ')[0].charAt(0)}
+              {caseStudies.map((caseStudy, index) => {
+                // Map case study to logo file
+                const logoMap: Record<string, string> = {
+                  'eudora-app': '/eudora-logo.png',
+                  'data-lake-zahg': '/zahg-logo.png',
+                  'analytics-governance-bank': '/Accenture-logo.png',
+                  'cross-sell-daki': '/daki-logo.png',
+                  'job-board-novo-mercado': '/novomercado-logo.png',
+                };
+                const logoSrc = logoMap[caseStudy.id] || null;
+
+                return (
+                  <article
+                    key={caseStudy.id}
+                    className="card-interactive group animate-slide-up"
+                    style={{ animationDelay: `${index * 100}ms` }}
+                  >
+                    <div className="aspect-video bg-neutral-100 dark:bg-neutral-800 rounded-t-card overflow-hidden relative">
+                      <div className="absolute inset-0 flex items-center justify-center text-semantic-text-tertiary">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                          <circle cx="8.5" cy="8.5" r="1.5" />
+                          <polyline points="21 15 16 10 5 21" />
+                        </svg>
+                      </div>
+                      {/* Company logo - assets from Nexo/Artes */}
+                      {logoSrc && (
+                        <div className="absolute top-3 left-3 flex items-center gap-2">
+                          <Image
+                            src={logoSrc}
+                            alt={`${caseStudy.company} logo`}
+                            width={40}
+                            height={40}
+                            className="w-10 h-10 object-contain"
+                            priority={index < 3}
+                          />
+                        </div>
+                      )}
+                      <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-1.5">
+                        <span className="tag tag-brand">{caseStudy.company.split(' ')[0]}</span>
+                        <span className="tag tag-accent">{caseStudy.role}</span>
                       </div>
                     </div>
-                    <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-1.5">
-                      <span className="tag tag-brand">{caseStudy.company.split(' ')[0]}</span>
-                      <span className="tag tag-accent">{caseStudy.role}</span>
-                    </div>
-                  </div>
                   <div className="p-6">
                     <h3 className="card-title mb-2">{caseStudy.title}</h3>
                     <p className="text-body-sm text-semantic-text-tertiary mb-4">{caseStudy.subtitle}</p>
@@ -418,7 +436,8 @@ export default function HomePage() {
                     </Link>
                   </div>
                 </article>
-              ))}
+                )
+              })}
             </div>
           </div>
         </section>
