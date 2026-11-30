@@ -1,0 +1,26 @@
+{
+  "name": "Bruno Entringer — Portfolio",
+  "short_name": "BE Portfolio",
+  "description": "Product Manager & Product Designer — Analytics-led Discovery to Shipped Outcomes",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#141A24",
+  "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "32x32",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
