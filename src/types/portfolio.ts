@@ -451,7 +451,7 @@ export const personalProjects: PersonalProject[] = [
 export const contactInfo: ContactInfo = {
   email: 'bru.entringer@gmail.com',
   linkedin: 'https://www.linkedin.com/in/entringerbru',
-  portfolio: 'https://bruno-entringer.vercel.app',
+  portfolio: 'https://github.com/entringerbruno',
   cv: '/assets/bruno-entringer-cv.pdf',
   location: 'São Paulo, SP (remote-first)',
   languages: ['Português (Nativo)', 'Inglês (Básico — A2)', 'Alemão (Básico — A1)'],
