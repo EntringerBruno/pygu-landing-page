@@ -49,6 +49,8 @@
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   ::selection {
@@ -251,6 +253,36 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Text wrapping protection - prevents text from breaking containers */
+  .text-safe {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    hyphens: auto;
+  }
+
+  .text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .text-wrap-normal {
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: normal;
+  }
+
+  /* Flex container that prevents children from overflowing */
+  .flex-safe {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .flex-safe > * {
+    min-width: 0;
   }
 
   .animate-fade-in {

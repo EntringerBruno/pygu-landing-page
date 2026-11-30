@@ -1,0 +1,37 @@
+# CODEOWNERS - Portfolio Project
+# Estes usuários/teams são automaticamente solicitados para review
+
+# Global - CTO (Bruno Entringer)
+* @EntringerBruno
+
+# Página principal - Designer Lead + CTO
+/src/app/page.tsx @EntringerBruno @DesignerLead
+
+# Dados do portfolio - Designer Lead + CTO
+/src/types/portfolio.ts @EntringerBruno @DesignerLead
+
+# Estilos globais - Designer Lead + CTO
+/src/app/globals.css @EntringerBruno @DesignerLead
+
+# Configurações de design system - Designer Lead + CTO
+/tailwind.config.js @EntringerBruno @DesignerLead
+
+# Templates e checklists de QA - CTO
+/.github/pull_request_template.md @EntringerBruno
+/.github/QA_CHECKLIST.md @EntringerBruno
+/.github/CODEOWNERS @EntringerBruno
+/.github/BRANCH_PROTECTION.md @EntringerBruno
+/.github/workflows/ci.yml @EntringerBruno
+
+# Documentação de contribuição - CTO
+/CONTRIBUTING.md @EntringerBruno
+
+# Assets visuais (logos, images) - Designer Lead
+/public/*.png @DesignerLead
+/public/*.jpg @DesignerLead
+/public/*.svg @DesignerLead
+
+# Configurações de build - CTO
+/package.json @EntringerBruno
+/tsconfig.json @EntringerBruno
+/next.config.js @EntringerBruno

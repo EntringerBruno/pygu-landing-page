@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -8,8 +8,6 @@ import {
   caseStudies,
   processSteps,
   toolsStack,
-  skillsPM,
-  skillsDesign,
   aboutData,
   education,
   certifications,
@@ -157,6 +155,13 @@ const icons = {
       <polyline points="9 18 15 12 9 6" />
     </svg>
   ),
+  building: (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+      <path d="M3 9h18" />
+      <path d="M9 21V9" />
+    </svg>
+  ),
 };
 
 // BE Logo Options - 3 proposals for approval
@@ -195,13 +200,12 @@ const logoProposal3 = (
 
 // Active logo (new approved logo from Nexo/Artes)
 const ActiveBELogo = (
-  <Image
+  <img
     src="/BrunoEntringer-logo.png"
     alt="Bruno Entringer logo"
-    width={40}
-    height={40}
-    className="w-10 h-10 object-contain"
-    priority
+    className="h-8 w-auto object-contain"
+    loading="eager"
+    decoding="async"
   />
 );
 
@@ -236,18 +240,60 @@ function SkillBar({ skill, percentage }: { skill: string; percentage: number }) 
   const { ref, isVisible } = useScrollAnimation(0.2);
 
   return (
-    <div ref={ref} className="w-full">
-      <div className="flex justify-between text-body-sm mb-1">
-        <span className="font-medium text-semantic-text-primary">{skill}</span>
-        <span className="text-semantic-text-tertiary">{percentage}%</span>
+    <div ref={ref} className="w-full min-w-0">
+      <div className="flex justify-between text-body-sm mb-2 flex-wrap gap-2">
+        <span className="font-medium text-semantic-text-primary truncate flex-1 min-w-0">{skill}</span>
+        <span className="text-semantic-text-tertiary font-mono whitespace-nowrap">{percentage}%</span>
       </div>
-      <div className="h-2 bg-neutral-200 dark:bg-neutral-700 rounded-full overflow-hidden">
+      <div className="h-3 bg-neutral-200 dark:bg-neutral-700 rounded-full overflow-hidden relative min-w-0">
         <div
-          className="h-full bg-accent-600 rounded-full transition-all duration-1000 ease-out"
+          className="h-full bg-gradient-to-r from-accent-500 to-accent-600 rounded-full transition-all duration-1000 ease-out"
           style={{
             width: isVisible ? `${percentage}%` : '0%',
           }}
         />
+        {/* Glow effect at the end of the bar */}
+        {isVisible && percentage > 80 && (
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-accent-400 rounded-full blur opacity-60" />
+        )}
+      </div>
+    </div>
+  );
+}
+
+// Process step card component
+function ProcessStepCard({ step, index }: { step: typeof processSteps[0]; index: number }) {
+  return (
+    <div key={step.id} className="card p-6 animate-slide-up flex flex-col min-w-0" style={{ animationDelay: `${index * 150}ms` }}>
+      <div className="flex items-start gap-4 mb-4">
+        <div className="w-12 h-12 rounded-lg bg-brand-100 dark:bg-brand-800/30 flex items-center justify-center text-brand-700 dark:text-brand-200 flex-shrink-0">
+          {icons[step.icon as keyof typeof icons]}
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="card-title">{step.phase}. {step.title}</h3>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 text-body-sm">
+        <div className="min-w-0">
+          <p className="font-medium text-semantic-text-tertiary uppercase tracking-wider text-xs mb-1">PM Outcome</p>
+          <p className="text-semantic-text-secondary text-safe">{step.pmOutcome}</p>
+        </div>
+        <div className="min-w-0">
+          <p className="font-medium text-semantic-text-tertiary uppercase tracking-wider text-xs mb-1">Design Deliverable</p>
+          <p className="text-semantic-text-secondary text-safe">{step.designDeliverable}</p>
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-1.5 mt-auto">
+        {step.companies.map((company, i) => (
+          <span key={i} className="tag tag-brand flex items-center gap-1 text-xs">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <path d="M3 9h18" />
+              <path d="M9 21V9" />
+            </svg>
+            {company}
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -273,6 +319,37 @@ export default function HomePage() {
   const toggleLanguage = () => {
     setLanguage((prev) => (prev === 'pt' ? 'en' : 'pt'));
   };
+
+  // Skills data for the Skills section
+  const pmSkills = [
+    { skill: 'Product Strategy & Vision', pct: 95 },
+    { skill: 'Discovery & Opportunity Solution Tree', pct: 90 },
+    { skill: 'Roadmapping & Prioritization (RICE, ICE, WSJF)', pct: 90 },
+    { skill: 'OKRs & North Star Metrics', pct: 95 },
+    { skill: 'PLG & Growth Loops', pct: 85 },
+    { skill: 'GTM Strategy & Launch', pct: 85 },
+    { skill: 'Stakeholder Alignment & Leadership', pct: 90 },
+    { skill: 'A/B Testing & Experimentation', pct: 90 },
+    { skill: 'Funnel Analysis & Cohort Analysis', pct: 90 },
+    { skill: 'Retention, Churn, Activation', pct: 95 },
+    { skill: 'SQL for Product Analytics', pct: 85 },
+    { skill: 'Amplitude, Mixpanel, BigQuery, GA, Looker', pct: 90 },
+  ];
+
+  const designSkills = [
+    { skill: 'Visual Design', pct: 90 },
+    { skill: 'Interaction Design', pct: 85 },
+    { skill: 'Design Systems & Design Tokens (Figma)', pct: 95 },
+    { skill: 'Component Library & Design Handoff', pct: 90 },
+    { skill: 'Accessibility (WCAG 2.1 AA)', pct: 95 },
+    { skill: 'Service Design', pct: 90 },
+    { skill: 'User Research (JTBD, interviews)', pct: 85 },
+    { skill: 'Journey Mapping & Service Blueprint', pct: 90 },
+    { skill: 'Prototyping (lo-fi → hi-fi)', pct: 90 },
+    { skill: 'Usability Testing', pct: 85 },
+    { skill: 'UX Writing', pct: 80 },
+    { skill: 'Design QA & Review Process', pct: 85 },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -323,7 +400,7 @@ export default function HomePage() {
               <h1 id="hero-title" className="hero-title mb-6 text-balance">
                 {heroContent.headline}
               </h1>
-              <p className="hero-subtitle mb-8 max-w-2xl">
+              <p className="hero-subtitle mb-8 max-w-2xl text-safe">
                 {heroContent.subheadline}
               </p>
               <div className="flex flex-wrap gap-4 mb-12">
@@ -385,10 +462,10 @@ export default function HomePage() {
                 return (
                   <article
                     key={caseStudy.id}
-                    className="card-interactive group animate-slide-up"
+                    className="card-interactive group animate-slide-up flex flex-col"
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
-                    <div className="aspect-video bg-neutral-100 dark:bg-neutral-800 rounded-t-card overflow-hidden relative">
+                    <div className="aspect-video bg-neutral-100 dark:bg-neutral-800 rounded-t-card overflow-hidden relative flex-shrink-0">
                       <div className="absolute inset-0 flex items-center justify-center text-semantic-text-tertiary">
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                           <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
@@ -396,55 +473,55 @@ export default function HomePage() {
                           <polyline points="21 15 16 10 5 21" />
                         </svg>
                       </div>
-                      {/* Company logo - assets from Nexo/Artes */}
+                      {/* Company logo - assets from Nexo/Artes - 15% larger */}
                       {logoSrc && (
                         <div className="absolute top-3 left-3 flex items-center gap-2">
                           <Image
                             src={logoSrc}
                             alt={`${caseStudy.company} logo`}
-                            width={40}
-                            height={40}
-                            className="w-10 h-10 object-contain"
+                            width={46}
+                            height={46}
+                            className="w-11.5 h-11.5 object-contain"
                             priority={index < 3}
                           />
                         </div>
                       )}
                       <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-1.5">
-                        <span className="tag tag-brand">{caseStudy.company.split(' ')[0]}</span>
-                        <span className="tag tag-accent">{caseStudy.role}</span>
+                        <span className="tag tag-brand text-safe">{caseStudy.company.split(' ')[0]}</span>
+                        <span className="tag tag-accent text-safe">{caseStudy.role}</span>
                       </div>
                     </div>
-                  <div className="p-6">
-                    <h3 className="card-title mb-2">{caseStudy.title}</h3>
-                    <p className="text-body-sm text-semantic-text-tertiary mb-4">{caseStudy.subtitle}</p>
-                    <div className="flex flex-wrap gap-1.5 mb-4">
-                      {caseStudy.metrics.slice(0, 2).map((metric, i) => (
-                        <div key={i} className="text-body-sm">
-                          <span className="font-semibold text-semantic-text-primary">{metric.value}</span>{' '}
-                          <span className="text-semantic-text-tertiary">{metric.label}</span>
-                        </div>
-                      ))}
+                    <div className="p-6 flex flex-col flex-1 min-w-0">
+                      <h3 className="card-title mb-2 text-safe">{caseStudy.title}</h3>
+                      <p className="text-body-sm text-semantic-text-tertiary mb-4 text-safe">{caseStudy.subtitle}</p>
+                      <div className="flex flex-wrap gap-1.5 mb-4">
+                        {caseStudy.metrics.slice(0, 2).map((metric, i) => (
+                          <div key={i} className="text-body-sm flex items-center gap-1 min-w-0">
+                            <span className="font-semibold text-semantic-text-primary whitespace-nowrap">{metric.value}</span>
+                            <span className="text-semantic-text-tertiary text-safe">{metric.label}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 mb-4 flex-safe">
+                        {caseStudy.pmTags.slice(0, 4).map((tag) => (
+                          <span key={tag} className="tag tag-brand text-safe">{tag}</span>
+                        ))}
+                        {caseStudy.designTags.slice(0, 2).map((tag) => (
+                          <span key={tag} className="tag tag-accent text-safe">{tag}</span>
+                        ))}
+                      </div>
+                      <Link
+                        href={`/case/${caseStudy.slug}`}
+                        className="btn btn-ghost btn-sm w-full justify-start group-hover:text-brand-900 dark:group-hover:text-brand-100 mt-auto"
+                      >
+                        Ver case completo
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <line x1="5" y1="12" x2="19" y2="12" />
+                          <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                      </Link>
                     </div>
-                    <div className="flex flex-wrap gap-1.5 mb-4">
-                      {caseStudy.pmTags.slice(0, 4).map((tag) => (
-                        <span key={tag} className="tag tag-brand">{tag}</span>
-                      ))}
-                      {caseStudy.designTags.slice(0, 2).map((tag) => (
-                        <span key={tag} className="tag tag-accent">{tag}</span>
-                      ))}
-                    </div>
-                    <Link
-                      href={`/case/${caseStudy.slug}`}
-                      className="btn btn-ghost btn-sm w-full justify-start group-hover:text-brand-900 dark:group-hover:text-brand-100"
-                    >
-                      Ver case completo
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </Link>
-                  </div>
-                </article>
+                  </article>
                 )
               })}
             </div>
@@ -459,60 +536,28 @@ export default function HomePage() {
               <h2 id="tools-title" className="section-title mb-4">Ferramentas do Dia a Dia</h2>
               <p className="section-subtitle">Stack consolidada para PM analytics-led e Design systems-first.</p>
             </div>
-            <div className="overflow-x-auto pb-4">
-              <div className="flex flex-wrap items-center gap-3 min-w-max">
-                {toolsStack.map((tool, index) => (
-                  <span key={tool.name} className="tag tag-neutral whitespace-nowrap transition-colors hover:bg-brand-100 dark:hover:bg-brand-800 hover:text-brand-900 dark:hover:text-brand-100">
-                    {tool.name}
-                  </span>
-                ))}
-              </div>
+            <div className="flex flex-wrap items-center gap-3 flex-safe">
+              {toolsStack.map((tool, index) => (
+                <span key={tool.name} className="tag tag-neutral text-safe transition-colors hover:bg-brand-100 dark:hover:bg-brand-800 hover:text-brand-900 dark:hover:text-brand-100">
+                  {tool.name}
+                </span>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Process - with companies per phase */}
+        {/* Process - Responsive card layout */}
         <section id="process" className="section bg-semantic-surface" aria-labelledby="process-title">
           <div className="container-custom">
             <div className="section-narrow mb-16">
               <p className="section-eyebrow">Metodologia</p>
               <h2 id="process-title" className="section-title mb-4">Processo em 5 Fases</h2>
-              <p className="section-subtitle">Dual-track contínuo: Discovery e Delivery integrados. Cada fase entrega outcomes de PM + deliverables de Design.</p>
+              <p className="section-subtitle">Dual-track contínuo: Discovery e Delivery integrados. Cada fase conecta outcomes de PM + deliverables de Design às empresas onde foram aplicados.</p>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[900px] text-left" role="table">
-                <thead>
-                  <tr className="border-b border-semantic-border">
-                    <th className="p-4 font-heading font-semibold text-body-sm text-semantic-text-tertiary uppercase tracking-wider w-16">Fase</th>
-                    <th className="p-4 font-heading font-semibold text-body-sm text-semantic-text-tertiary uppercase tracking-wider">PM Outcome</th>
-                    <th className="p-4 font-heading font-semibold text-body-sm text-semantic-text-tertiary uppercase tracking-wider">Design Deliverable</th>
-                    <th className="p-4 font-heading font-semibold text-body-sm text-semantic-text-tertiary uppercase tracking-wider">Empresas</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {processSteps.map((step) => (
-                    <tr key={step.id} className="border-b border-semantic-border/50 hover:bg-semantic-border/30 transition-colors">
-                      <td className="p-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-lg bg-brand-100 dark:bg-brand-800/30 flex items-center justify-center text-brand-700 dark:text-brand-200">
-                            {icons[step.icon as keyof typeof icons]}
-                          </div>
-                          <span className="font-heading font-semibold text-heading-md">{step.phase}. {step.title}</span>
-                        </div>
-                      </td>
-                      <td className="p-4 text-body text-semantic-text-secondary">{step.pmOutcome}</td>
-                      <td className="p-4 text-body text-semantic-text-secondary">{step.designDeliverable}</td>
-                      <td className="p-4">
-                        <div className="flex flex-wrap gap-1.5">
-                          {step.companies.map((company, i) => (
-                            <span key={i} className="tag tag-brand text-xs">{company}</span>
-                          ))}
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+              {processSteps.map((step, index) => (
+                <ProcessStepCard key={step.id} step={step} index={index} />
+              ))}
             </div>
           </div>
         </section>
@@ -523,57 +568,34 @@ export default function HomePage() {
             <div className="section-narrow mb-16">
               <p className="section-eyebrow">Competências</p>
               <h2 id="skills-title" className="section-title mb-4">Skills PM & Design</h2>
-              <p className="section-subtitle">Competências validadas em produção. Cada skill representa experiência hands-on em projetos reais.</p>
+              <p className="section-subtitle">Competências validadas em produção. Barras indicam nível de proficiência (auto-avaliação baseada em entregas reais).</p>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <div className="card p-6">
-                <h3 className="card-title mb-6 flex items-center gap-2">
-                  <span className="w-8 h-8 rounded-lg bg-brand-100 dark:bg-brand-800/30 flex items-center justify-center text-brand-700 dark:text-brand-200">
+              {/* Product Management Skills */}
+              <div className="card p-6 md:p-8 min-w-0">
+                <h3 className="card-title mb-6 flex items-center gap-2 flex-wrap">
+                  <span className="w-10 h-10 rounded-lg bg-brand-100 dark:bg-brand-800/30 flex items-center justify-center text-brand-700 dark:text-brand-200 flex-shrink-0">
                     {icons.target}
                   </span>
                   Product Management
                 </h3>
-                <div className="space-y-4 max-w-md">
-                  {[
-                    { skill: 'Product Strategy & Vision', pct: 95 },
-                    { skill: 'Discovery & Opportunity Solution Tree', pct: 90 },
-                    { skill: 'Roadmapping & Prioritization (RICE, ICE, WSJF)', pct: 90 },
-                    { skill: 'OKRs & North Star Metrics', pct: 95 },
-                    { skill: 'PLG & Growth Loops', pct: 85 },
-                    { skill: 'GTM Strategy & Launch', pct: 85 },
-                    { skill: 'Stakeholder Alignment & Leadership', pct: 90 },
-                    { skill: 'A/B Testing & Experimentation', pct: 90 },
-                    { skill: 'Funnel Analysis & Cohort Analysis', pct: 90 },
-                    { skill: 'Retention, Churn, Activation', pct: 95 },
-                    { skill: 'SQL for Product Analytics', pct: 85 },
-                    { skill: 'Amplitude, Mixpanel, BigQuery, GA, Looker', pct: 90 },
-                  ].map((item) => (
+                <div className="space-y-5">
+                  {pmSkills.map((item) => (
                     <SkillBar key={item.skill} skill={item.skill} percentage={item.pct} />
                   ))}
                 </div>
               </div>
-              <div className="card p-6">
-                <h3 className="card-title mb-6 flex items-center gap-2">
-                  <span className="w-8 h-8 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center text-accent-700 dark:text-accent-200">
+              
+              {/* Product Design Skills */}
+              <div className="card p-6 md:p-8 min-w-0">
+                <h3 className="card-title mb-6 flex items-center gap-2 flex-wrap">
+                  <span className="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center text-accent-700 dark:text-accent-200 flex-shrink-0">
                     {icons.layers2}
                   </span>
                   Product Design
                 </h3>
-                <div className="space-y-4 max-w-md">
-                  {[
-                    { skill: 'Visual Design', pct: 90 },
-                    { skill: 'Interaction Design', pct: 85 },
-                    { skill: 'Design Systems & Design Tokens (Figma)', pct: 95 },
-                    { skill: 'Component Library & Design Handoff', pct: 90 },
-                    { skill: 'Accessibility (WCAG 2.1 AA)', pct: 95 },
-                    { skill: 'Service Design', pct: 90 },
-                    { skill: 'User Research (JTBD, interviews)', pct: 85 },
-                    { skill: 'Journey Mapping & Service Blueprint', pct: 90 },
-                    { skill: 'Prototyping (lo-fi → hi-fi)', pct: 90 },
-                    { skill: 'Usability Testing', pct: 85 },
-                    { skill: 'UX Writing', pct: 80 },
-                    { skill: 'Design QA & Review Process', pct: 85 },
-                  ].map((item) => (
+                <div className="space-y-5">
+                  {designSkills.map((item) => (
                     <SkillBar key={item.skill} skill={item.skill} percentage={item.pct} />
                   ))}
                 </div>
@@ -592,14 +614,14 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {certifications.map((cert, index) => (
-                <article key={index} className="card p-6 animate-slide-up" style={{ animationDelay: `${index * 100}ms` }}>
+                <article key={index} className="card p-6 animate-slide-up flex flex-col min-w-0" style={{ animationDelay: `${index * 100}ms` }}>
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-lg bg-brand-100 dark:bg-brand-800/30 flex items-center justify-center text-brand-700 dark:text-brand-200 flex-shrink-0">
                       {icons.award}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="card-title mb-1">{cert.name}</h4>
-                      <p className="text-body-sm text-semantic-text-secondary mb-2">{cert.provider} • {cert.date}</p>
+                      <h4 className="card-title mb-1 text-safe">{cert.name}</h4>
+                      <p className="text-body-sm text-semantic-text-secondary mb-2 text-safe">{cert.provider} • {cert.date}</p>
                       {cert.credentialUrl && (
                         <a
                           href={cert.credentialUrl}
@@ -632,27 +654,27 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
               {personalProjects.map((project, index) => (
-                <article key={index} className="card-interactive p-6 animate-slide-up" style={{ animationDelay: `${index * 100}ms` }}>
+                <article key={index} className="card-interactive p-6 animate-slide-up flex flex-col min-w-0" style={{ animationDelay: `${index * 100}ms` }}>
                   <div className="flex items-start gap-4 mb-4">
                     <div className="w-12 h-12 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center text-accent-700 dark:text-accent-200 flex-shrink-0">
                       {icons.rocket}
                     </div>
-                    <div>
-                      <h3 className="card-title mb-1">{project.name}</h3>
-                      <p className="text-body-sm text-semantic-text-tertiary">{project.highlight}</p>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="card-title mb-1 text-safe">{project.name}</h3>
+                      <p className="text-body-sm text-semantic-text-tertiary text-safe">{project.highlight}</p>
                     </div>
                   </div>
-                  <p className="card-body mb-4">{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
+                  <p className="card-body mb-4 text-safe flex-1">{project.description}</p>
+                  <div className="flex flex-wrap gap-2 mb-4 flex-safe">
                     {project.techStack.map((tech) => (
-                      <span key={tech} className="tag tag-accent">{tech}</span>
+                      <span key={tech} className="tag tag-accent text-safe">{tech}</span>
                     ))}
                   </div>
                   <a
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-ghost btn-sm justify-start"
+                    className="btn btn-ghost btn-sm justify-start mt-auto"
                   >
                     Ver projeto
                     {icons.externalLink}
@@ -667,15 +689,15 @@ export default function HomePage() {
         <section id="about" className="section bg-semantic-surface" aria-labelledby="about-title">
           <div className="container-custom">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-              <div className="lg:col-span-2">
+              <div className="lg:col-span-2 min-w-0">
                 <p className="section-eyebrow">Sobre</p>
                 <h2 id="about-title" className="section-title mb-6">{aboutData.headline}</h2>
-                <div className="prose prose-neutral dark:prose-invert max-w-none mb-8">
+                <div className="prose prose-neutral dark:prose-invert max-w-none mb-8 text-safe">
                   <p dangerouslySetInnerHTML={{ __html: aboutData.body }} className="card-body" />
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
                   {aboutData.metrics.map((metric) => (
-                    <div key={metric.label} className="text-center p-4">
+                    <div key={metric.label} className="text-center p-4 min-w-0">
                       <div className="metric-value">{metric.value}</div>
                       <div className="metric-label mt-1">{metric.label}</div>
                     </div>
@@ -688,49 +710,49 @@ export default function HomePage() {
                     { icon: icons.globe2, title: 'Service Design & Systems Thinking', description: 'Service Design practitioner aplicando visão holística a plataformas multi-sided. Service blueprints, ecosystem mapping, design para redes complexas de stakeholders.' },
                     { icon: icons.layers2, title: 'Design Systems & Accessibility', description: 'Construí e governei design systems com 200+ components servindo 4M+ usuários. Advocacia WCAG 2.1 AA. Design tokens, component architecture, adoção cross-team.' },
                   ].map((item, index) => (
-                    <div key={index} className="flex gap-4 animate-slide-up" style={{ animationDelay: `${index * 100}ms` }}>
+                    <div key={index} className="flex gap-4 animate-slide-up min-w-0" style={{ animationDelay: `${index * 100}ms` }}>
                       <div className="w-12 h-12 rounded-lg bg-brand-100 dark:bg-brand-800/30 flex items-center justify-center text-brand-700 dark:text-brand-200 flex-shrink-0">
                         {item.icon}
                       </div>
-                      <div>
-                        <h4 className="card-title mb-1">{item.title}</h4>
-                        <p className="card-body">{item.description}</p>
+                      <div className="min-w-0">
+                        <h4 className="card-title mb-1 text-safe">{item.title}</h4>
+                        <p className="card-body text-safe">{item.description}</p>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="space-y-8">
-                <div className="card p-6">
-                  <h3 className="card-title mb-4 flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-lg bg-brand-100 dark:bg-brand-800/30 flex items-center justify-center text-brand-700 dark:text-brand-200">
+              <div className="space-y-8 min-w-0">
+                <div className="card p-6 min-w-0">
+                  <h3 className="card-title mb-4 flex items-center gap-2 flex-wrap">
+                    <span className="w-8 h-8 rounded-lg bg-brand-100 dark:bg-brand-800/30 flex items-center justify-center text-brand-700 dark:text-brand-200 flex-shrink-0">
                       {icons.calendar}
                     </span>
                     Formação
                   </h3>
                   <ul className="space-y-4">
                     {education.map((edu) => (
-                      <li key={edu.degree} className="flex flex-col gap-1">
-                        <span className="font-medium text-semantic-text-primary">{edu.degree}</span>
-                        <span className="text-body-sm text-semantic-text-tertiary">{edu.institution}</span>
-                        {edu.period && <span className="text-body-sm text-semantic-text-tertiary">{edu.period}</span>}
+                      <li key={edu.degree} className="flex flex-col gap-1 min-w-0">
+                        <span className="font-medium text-semantic-text-primary text-safe">{edu.degree}</span>
+                        <span className="text-body-sm text-semantic-text-tertiary text-safe">{edu.institution}</span>
+                        {edu.period && <span className="text-body-sm text-semantic-text-tertiary text-safe">{edu.period}</span>}
                         {edu.status && <span className="badge badge-brand text-xs mt-1">{edu.status}</span>}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="card p-6">
-                  <h3 className="card-title mb-4 flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center text-accent-700 dark:text-accent-200">
+                <div className="card p-6 min-w-0">
+                  <h3 className="card-title mb-4 flex items-center gap-2 flex-wrap">
+                    <span className="w-8 h-8 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center text-accent-700 dark:text-accent-200 flex-shrink-0">
                       {icons.globe}
                     </span>
                     Idiomas
                   </h3>
                   <ul className="space-y-2">
                     {aboutData.languages.map((lang) => (
-                      <li key={lang} className="flex items-center gap-2 text-body text-semantic-text-secondary">
-                        <span className="w-2 h-2 rounded-full bg-brand-500" aria-hidden="true" />
-                        {lang}
+                      <li key={lang} className="flex items-center gap-2 text-body text-semantic-text-secondary min-w-0">
+                        <span className="w-2 h-2 rounded-full bg-brand-500 flex-shrink-0" aria-hidden="true" />
+                        <span className="text-safe">{lang}</span>
                       </li>
                     ))}
                   </ul>
@@ -751,30 +773,30 @@ export default function HomePage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
               <a
                 href={`mailto:${contactInfo.email}`}
-                className="card p-6 text-center hover:shadow-card-hover transition-shadow"
+                className="card p-6 text-center hover:shadow-card-hover transition-shadow min-w-0"
               >
                 <div className="w-12 h-12 rounded-lg bg-brand-100 dark:bg-brand-800/30 flex items-center justify-center text-brand-700 dark:text-brand-200 mx-auto mb-4">
                   {icons.mail}
                 </div>
                 <h3 className="card-title mb-1">Email</h3>
-                <p className="card-body text-semantic-text-link hover:underline">{contactInfo.email}</p>
+                <p className="card-body text-semantic-text-link hover:underline text-safe">{contactInfo.email}</p>
               </a>
               <a
                 href={contactInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="card p-6 text-center hover:shadow-card-hover transition-shadow"
+                className="card p-6 text-center hover:shadow-card-hover transition-shadow min-w-0"
               >
                 <div className="w-12 h-12 rounded-lg bg-brand-100 dark:bg-brand-800/30 flex items-center justify-center text-brand-700 dark:text-brand-200 mx-auto mb-4">
                   {icons.linkedin}
                 </div>
                 <h3 className="card-title mb-1">LinkedIn</h3>
-                <p className="card-body text-semantic-text-link hover:underline">linkedin.com/in/entringerbru</p>
+                <p className="card-body text-semantic-text-link hover:underline text-safe">linkedin.com/in/entringerbru</p>
               </a>
               <a
                 href={contactInfo.cv}
                 download
-                className="card p-6 text-center hover:shadow-card-hover transition-shadow"
+                className="card p-6 text-center hover:shadow-card-hover transition-shadow min-w-0"
               >
                 <div className="w-12 h-12 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center text-accent-700 dark:text-accent-200 mx-auto mb-4">
                   {icons.download}
@@ -783,7 +805,7 @@ export default function HomePage() {
                 <p className="card-body text-semantic-text-link">PDF otimizado para ATS</p>
               </a>
             </div>
-            <p className="footer-text text-center mt-8">
+            <p className="footer-text text-center mt-8 text-safe">
               {contactInfo.location} • {contactInfo.languages.join(' / ')} • {aboutData.availability}
             </p>
           </div>
@@ -794,15 +816,15 @@ export default function HomePage() {
       <footer className="bg-semantic-surface border-t border-semantic-border" role="contentinfo">
         <div className="container-custom py-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 min-w-0">
               <Image
                 src="/BrunoEntringer-logo.png"
                 alt="Bruno Entringer logo"
                 width={32}
                 height={32}
-                className="w-8 h-8 object-contain"
+                className="w-8 h-8 object-contain flex-shrink-0"
               />
-              <p className="footer-text">© 2025 Bruno Entringer. Todos os direitos reservados.</p>
+              <p className="footer-text text-safe">© 2025 Bruno Entringer. Todos os direitos reservados.</p>
             </div>
             <div className="flex items-center gap-6">
               <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer" className="footer-text hover:text-semantic-text-primary transition-colors" aria-label="LinkedIn">
