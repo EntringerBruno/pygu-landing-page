@@ -193,8 +193,17 @@ const logoProposal3 = (
   </svg>
 );
 
-// Active logo (using proposal2 - approved by Designer Lead)
-const ActiveBELogo = logoProposal2;
+// Active logo (new approved logo from Nexo/Artes)
+const ActiveBELogo = (
+  <Image
+    src="/BrunoEntringer-logo.png"
+    alt="Bruno Entringer logo"
+    width={40}
+    height={40}
+    className="w-10 h-10 object-contain"
+    priority
+  />
+);
 
 // IntersectionObserver hook for scroll animations
 function useScrollAnimation(threshold = 0.1) {
@@ -785,7 +794,16 @@ export default function HomePage() {
       <footer className="bg-semantic-surface border-t border-semantic-border" role="contentinfo">
         <div className="container-custom py-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="footer-text">© 2025 Bruno Entringer. Todos os direitos reservados.</p>
+            <div className="flex items-center gap-2">
+              <Image
+                src="/BrunoEntringer-logo.png"
+                alt="Bruno Entringer logo"
+                width={32}
+                height={32}
+                className="w-8 h-8 object-contain"
+              />
+              <p className="footer-text">© 2025 Bruno Entringer. Todos os direitos reservados.</p>
+            </div>
             <div className="flex items-center gap-6">
               <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer" className="footer-text hover:text-semantic-text-primary transition-colors" aria-label="LinkedIn">
                 {icons.linkedin}
